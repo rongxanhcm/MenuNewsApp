@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MenuNewsApp.API/MenuNewsApp.API.csproj" Id="45b407ae-849f-45df-8e32-b2d7feb80a1d" />
+  <Project Path="MenuNewsApp.Application/MenuNewsApp.Application.csproj" Id="fa64f4ed-1022-49f3-a693-db23b3b96c43" />
+  <Project Path="MenuNewsApp.Domain/MenuNewsApp.Domain.csproj" Id="db7361c4-fa8c-412b-be22-f038c04118bd" />
+  <Project Path="MenuNewsApp.Infrastructure/MenuNewsApp.Infrastructure.csproj" Id="6de92fb4-5fb9-4fb1-9746-4426134674ae" />
+</Solution>
