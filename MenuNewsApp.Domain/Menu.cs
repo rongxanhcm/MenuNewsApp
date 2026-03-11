@@ -13,6 +13,6 @@ namespace MenuNewsApp.Domain
         public string Description { get; set; } = string.Empty;
 
         // Bảng Cha: 1 Menu có chứa NHIỀU News (Danh sách News)
-        public ICollection<News> Newslist { get; set; } = new List<News>();
+        public ICollection<News> GetNews { get; set; } = new List<News>();
     }
 }
