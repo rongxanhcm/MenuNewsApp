@@ -13,6 +13,7 @@ namespace MenuNewsApp.Application.Menus
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
+
     }
 
     // 2. Handler: Tìm Menu trong DB và cập nhật

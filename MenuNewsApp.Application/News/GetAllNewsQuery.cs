@@ -15,7 +15,6 @@ namespace MenuNewsApp.Application.News
         public string Title { get; set; } = string.Empty;
         public string Content { get; set; } = string.Empty;
 
-        public int MenuId { get; set; } // <--- ĐIỂM KHÁC BIỆT CHÍNH LÀ ĐÂY!
     }
 
     // 2. Query: Yêu cầu lấy danh sách New (trả về 1 list NewDto)
@@ -42,7 +41,6 @@ namespace MenuNewsApp.Application.News
                     Id = m.Id,
                     Title = m.Title,
                     Content = m.Content,
-                    MenuId = m.MenuId
                 })
                 .ToListAsync(cancellationToken);
         }
