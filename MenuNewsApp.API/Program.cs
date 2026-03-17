@@ -1,4 +1,7 @@
+using MenuNewsApp.Application.Common.Interfaces;
+using MenuNewsApp.Application.UseCases.Menus;
 using MenuNewsApp.Infrastructure;
+using MenuNewsApp.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,12 +12,15 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-// 1. Đăng ký IAppDbContext (khớp Interface với Class thật)
-builder.Services.AddScoped<MenuNewsApp.Application.IAppDbContext, MenuNewsApp.Infrastructure.AppDbContext>();
+
+builder.Services.AddScoped<IMenuRepository, MenuRepository>();
+builder.Services.AddScoped<INewsRepository, NewsRepository>();
+
 
 // 2. Đăng ký MediatR
-builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(MenuNewsApp.Application.Menus.CreateMenuCommand).Assembly));
-builder.Services.AddDbContext<AppDbContext>(options =>
+builder.Services.AddMediatR(cfg =>
+    cfg.RegisterServicesFromAssembly(
+        typeof(MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommand).Assembly)); builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
@@ -27,6 +33,10 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Kích hoạt Static Files (HTML, CSS, JS)
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.UseAuthorization();
 

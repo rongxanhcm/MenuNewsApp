@@ -10,7 +10,7 @@ using MenuNewsApp.Application; // Import cái interface IAppDbContext để impl
 namespace MenuNewsApp.Infrastructure
 {
     // AppDbContext là lớp kế thừa từ DbContext của Entity Framework Core, nó sẽ đại diện cho Database Context của ứng dụng
-    public class AppDbContext : DbContext, IAppDbContext
+    public class AppDbContext : DbContext
     {
         // Constructor này bắt buộc phải có để cấu hình kết nối DB sau này
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }

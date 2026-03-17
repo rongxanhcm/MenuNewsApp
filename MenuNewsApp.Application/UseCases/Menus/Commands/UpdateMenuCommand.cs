@@ -4,41 +4,36 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MediatR;
+using MenuNewsApp.Application.Common.Interfaces;
 
-namespace MenuNewsApp.Application.Menus
+namespace MenuNewsApp.Application.UseCases.Menus.Commands
 {
-    // 1. Command: Cần biết ID của Menu muốn sửa, và thông tin mới
     public class UpdateMenuCommand : IRequest<bool>
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
-
     }
 
-    // 2. Handler: Tìm Menu trong DB và cập nhật
     public class UpdateMenuCommandHandler : IRequestHandler<UpdateMenuCommand, bool>
     {
-        private readonly IAppDbContext _context;
+        private readonly IMenuRepository _menuRepository;
 
-        public UpdateMenuCommandHandler(IAppDbContext context)
+        public UpdateMenuCommandHandler(IMenuRepository menuRepository)
         {
-            _context = context;
+            _menuRepository = menuRepository;
         }
 
         public async Task<bool> Handle(UpdateMenuCommand request, CancellationToken cancellationToken)
         {
-            // Tìm menu theo ID
-            var menu = await _context.Menus.FindAsync(new object[] { request.Id }, cancellationToken);
+            var menu = await _menuRepository.GetByIdAsync(request.Id, cancellationToken);
+            if (menu == null) return false;
 
-            if (menu == null) return false; // Không tìm thấy thì báo lỗi
-
-            // Cập nhật thông tin
             menu.Name = request.Name;
             menu.Description = request.Description;
 
-            // Lưu thay đổi
-            await _context.SaveChangesAsync(cancellationToken);
+            _menuRepository.Update(menu);
+            await _menuRepository.SaveChangesAsync(cancellationToken);
             return true;
         }
     }

@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using MenuNewsApp.Application.Menus;
-
+using MenuNewsApp.Application.UseCases.Menus.Commands;
+using MenuNewsApp.Application.UseCases.Menus.Queries;
 namespace MenuNewsApp.API.Controllers
 {
     [ApiController]

@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using MenuNewsApp.Application.News;
-
+using MenuNewsApp.Application.UseCases.News.Commands;
+using MenuNewsApp.Application.UseCases.News.Queries;
 namespace MenuNewsApp.API.Controllers
 {
     [ApiController]
@@ -16,7 +16,7 @@ namespace MenuNewsApp.API.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateNews([FromBody] CreateNewCommand command)
+        public async Task<IActionResult> CreateNews([FromBody] CreateNewsCommand command)
         {
             var resultId = await _mediator.Send(command);
             return Ok(new { Message = "Tạo News thành công", NewsId = resultId });
@@ -30,7 +30,7 @@ namespace MenuNewsApp.API.Controllers
             return Ok(result);
         }
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateNews(int id, [FromBody] UpdateNewCommand command)
+        public async Task<IActionResult> UpdateNews(int id, [FromBody] UpdateNewsCommand command)
         {
             // Ép ID từ URL vào command để đảm bảo tính nhất quán
             command.Id = id;
