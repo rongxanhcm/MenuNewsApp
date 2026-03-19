@@ -7,6 +7,6 @@ using MenuNewsApp.Domain;
 
 namespace MenuNewsApp.Application.Common.Interfaces
 {
-    public interface IMenuRepository : IRepository<Menu> { }
+    public interface INewsRepository : IRepository<News> { }
 
 }
