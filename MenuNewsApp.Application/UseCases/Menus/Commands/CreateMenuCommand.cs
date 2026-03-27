@@ -1,12 +1,12 @@
-﻿using System;
+﻿using AutoMapper;
+using MediatR;
+using MenuNewsApp.Application.Common.Interfaces;
+using MenuNewsApp.Domain;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
-using MediatR;
-using MenuNewsApp.Application.Common.Interfaces;
-using MenuNewsApp.Domain;
 
 namespace MenuNewsApp.Application.UseCases.Menus.Commands
 {
@@ -16,18 +16,22 @@ namespace MenuNewsApp.Application.UseCases.Menus.Commands
         public string Description { get; set; } = string.Empty;
     }
 
-    public class CreateMenuCommandHandler : IRequestHandler<CreateMenuCommand, int>
+public class CreateMenuCommandHandler : IRequestHandler<CreateMenuCommand, int>
     {
         private readonly IMenuRepository _menuRepository;
+        private readonly AutoMapper.IMapper _mapper; 
 
-        public CreateMenuCommandHandler(IMenuRepository menuRepository)
+        public CreateMenuCommandHandler(IMenuRepository menuRepository, AutoMapper.IMapper mapper)
         {
             _menuRepository = menuRepository;
+            _mapper = mapper;
         }
 
         public async Task<int> Handle(CreateMenuCommand request, CancellationToken cancellationToken)
         {
-            var menu = new Menu { Name = request.Name, Description = request.Description };
+            // Thay vì gán từng dòng, giờ gọi đúng 1 lệnh này:
+            var menu = _mapper.Map<Menu>(request); 
+            
             await _menuRepository.AddAsync(menu, cancellationToken);
             await _menuRepository.SaveChangesAsync(cancellationToken);
             return menu.Id;

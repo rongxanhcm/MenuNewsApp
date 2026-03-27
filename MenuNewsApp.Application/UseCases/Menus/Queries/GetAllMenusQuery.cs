@@ -21,21 +21,21 @@ namespace MenuNewsApp.Application.UseCases.Menus.Queries
     public class GetAllMenusQueryHandler : IRequestHandler<GetAllMenusQuery, List<MenuDto>>
     {
         private readonly IMenuRepository _menuRepository;
+        private readonly AutoMapper.IMapper _mapper;
 
-        public GetAllMenusQueryHandler(IMenuRepository menuRepository)
+        public GetAllMenusQueryHandler(IMenuRepository menuRepository, AutoMapper.IMapper mapper)
         {
             _menuRepository = menuRepository;
+            _mapper = mapper;
         }
 
         public async Task<List<MenuDto>> Handle(GetAllMenusQuery request, CancellationToken cancellationToken)
         {
             var menus = await _menuRepository.GetAllAsync(cancellationToken);
-            return menus.Select(m => new MenuDto
-            {
-                Id = m.Id,
-                Name = m.Name,
-                Description = m.Description
-            }).ToList();
+
+            var result = _mapper.Map<List<MenuDto>>(menus);
+
+            return result;
         }
     }
 }

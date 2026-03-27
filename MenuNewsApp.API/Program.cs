@@ -12,7 +12,8 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
+// Đăng ký AutoMapper quét toàn bộ tầng Application
+builder.Services.AddAutoMapper(typeof(MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommand).Assembly);
 builder.Services.AddScoped<IMenuRepository, MenuRepository>();
 builder.Services.AddScoped<INewsRepository, NewsRepository>();
 

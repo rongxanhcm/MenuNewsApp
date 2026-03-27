@@ -35,6 +35,23 @@ namespace MenuNewsApp.Infrastructure.Repositories
             => _dbSet.Remove(entity);
 
         public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
-            => await _context.SaveChangesAsync(cancellationToken);
+        {
+            // Mở Transaction: Bắt đầu theo dõi sự thay đổi
+            using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
+            try
+            {
+                var result = await _context.SaveChangesAsync(cancellationToken);
+
+                // Nếu code chạy đến đây an toàn -> Chốt lưu vào ổ cứng
+                await transaction.CommitAsync(cancellationToken);
+                return result;
+            }
+            catch (Exception)
+            {
+                // Nếu có lỗi giữa chừng -> Quay xe, xóa sạch thao tác nãy giờ
+                await transaction.RollbackAsync(cancellationToken);
+                throw;
+            }
+        }
     }
 }
