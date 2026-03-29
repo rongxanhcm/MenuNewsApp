@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
-using MenuNewsApp.Application.UseCases.Menus.Commands;
+using MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommands;
+using MenuNewsApp.Application.UseCases.Menus.Commands.UpdateMenuCommand;
 using MenuNewsApp.Application.UseCases.Menus.Queries;
 using MenuNewsApp.Domain;
 

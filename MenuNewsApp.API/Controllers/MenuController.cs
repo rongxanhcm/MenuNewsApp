@@ -1,7 +1,9 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using MenuNewsApp.Application.UseCases.Menus.Commands;
 using MenuNewsApp.Application.UseCases.Menus.Queries;
+using MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommands;
+using MenuNewsApp.Application.UseCases.Menus.Commands.DeleteMenuCommand;
+using MenuNewsApp.Application.UseCases.Menus.Commands.UpdateMenuCommand;
 namespace MenuNewsApp.API.Controllers
 {
     [ApiController]
@@ -34,10 +36,7 @@ namespace MenuNewsApp.API.Controllers
         {
             // Ép ID từ URL vào command để đảm bảo tính nhất quán
             command.Id = id;
-            var result = await _mediator.Send(command);
-
-            if (!result) return NotFound("Không tìm thấy Menu để sửa");
-            return Ok("Cập nhật thành công!");
+            return Ok(await _mediator.Send(command));
         }
 
         [HttpDelete("{id}")]

@@ -8,7 +8,7 @@ using MediatR;
 using MenuNewsApp.Application.Common.Interfaces;
 using MenuNewsApp.Domain;
 
-namespace MenuNewsApp.Application.UseCases.News.Commands
+namespace MenuNewsApp.Application.UseCases.News.Commands.CreateNewsCommands
 {
     public class CreateNewsCommand : IRequest<int>
     {

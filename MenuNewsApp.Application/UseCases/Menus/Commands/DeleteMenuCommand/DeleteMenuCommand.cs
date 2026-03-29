@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using MediatR;
 using MenuNewsApp.Application.Common.Interfaces;
 
-namespace MenuNewsApp.Application.UseCases.Menus.Commands
+namespace MenuNewsApp.Application.UseCases.Menus.Commands.DeleteMenuCommand
 {
     public class DeleteMenuCommand : IRequest<bool>
     {

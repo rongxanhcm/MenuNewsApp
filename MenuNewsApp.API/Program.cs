@@ -2,6 +2,7 @@ using FluentValidation;
 using MediatR;
 using MenuNewsApp.Application.Common.Interfaces;
 using MenuNewsApp.Application.UseCases.Menus;
+using MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommands;
 using MenuNewsApp.Infrastructure;
 using MenuNewsApp.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -15,15 +16,15 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 // Đăng ký AutoMapper quét toàn bộ tầng Application
-builder.Services.AddAutoMapper(typeof(MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommand).Assembly);
+builder.Services.AddAutoMapper(typeof(CreateMenuCommand).Assembly);
 builder.Services.AddScoped<IMenuRepository, MenuRepository>();
 builder.Services.AddScoped<INewsRepository, NewsRepository>();
-builder.Services.AddValidatorsFromAssembly(typeof(MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommand).Assembly);
+builder.Services.AddValidatorsFromAssembly(typeof(CreateMenuCommand).Assembly);
 
 // 2. Đăng ký MediatR
 builder.Services.AddMediatR(cfg =>
 {
-    cfg.RegisterServicesFromAssembly(typeof(MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(CreateMenuCommand).Assembly);
 
     // Thêm dòng này: Khởi động Trạm kiểm soát FluentValidation
     cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(MenuNewsApp.Application.Common.Behaviors.ValidationBehavior<,>));
@@ -40,7 +41,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
+app.UseMiddleware<MenuNewsApp.API.Middlewares.ExceptionMiddleware>();
 app.UseHttpsRedirection();
 
 // Kích hoạt Static Files (HTML, CSS, JS)

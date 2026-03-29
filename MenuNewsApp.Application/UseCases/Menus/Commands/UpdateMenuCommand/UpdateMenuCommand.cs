@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using MenuNewsApp.Application.Common.Exceptions;
 using MenuNewsApp.Application.Common.Interfaces;
 using MenuNewsApp.Domain;
 using System;
@@ -7,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MenuNewsApp.Application.UseCases.Menus.Commands
+namespace MenuNewsApp.Application.UseCases.Menus.Commands.UpdateMenuCommand
 {
     public class UpdateMenuCommand : IRequest<bool>
     {
@@ -31,7 +32,7 @@ namespace MenuNewsApp.Application.UseCases.Menus.Commands
         public async Task<bool> Handle(UpdateMenuCommand request, CancellationToken cancellationToken)
         {
             var menu = await _menuRepository.GetByIdAsync(request.Id, cancellationToken);
-            if (menu == null) return false;
+            if (menu == null) throw new NotFoundException(nameof(Menu), request.Id);
 
             _mapper.Map(request, menu);
 

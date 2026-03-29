@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MenuNewsApp.Application.UseCases.Menus.Commands
+namespace MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommands
 {
     public class CreateMenuCommand : IRequest<int>
     {

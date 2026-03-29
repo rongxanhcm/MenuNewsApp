@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using MediatR;
 using MenuNewsApp.Application.Common.Interfaces;
 
-namespace MenuNewsApp.Application.UseCases.News.Commands
+namespace MenuNewsApp.Application.UseCases.News.Commands.UpdateNewsCommand
 {
     public class UpdateNewsCommand : IRequest<bool>
     {

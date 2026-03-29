@@ -21,7 +21,7 @@ namespace MenuNewsApp.Application.Common.Behaviors
                 var validationResults = await Task.WhenAll(_validators.Select(v => v.ValidateAsync(context, cancellationToken)));
                 var failures = validationResults.SelectMany(r => r.Errors).Where(f => f != null).ToList();
 
-                // Nếu có lỗi, quăng thẳng vào mặt user, ngắt luồng ngay lập tức!
+                // Nếu có lỗi, ngắt luồng ngay lập tức
                 if (failures.Count != 0)
                     throw new ValidationException(failures);
             }

@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace MenuNewsApp.Application.UseCases.Menus.Commands
+namespace MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommands
 {
     // Kế thừa AbstractValidator và chỉ định rõ cái class nó cần bảo vệ
     public class CreateMenuCommandValidator : AbstractValidator<CreateMenuCommand>
