@@ -1,3 +1,5 @@
+using FluentValidation;
+using MediatR;
 using MenuNewsApp.Application.Common.Interfaces;
 using MenuNewsApp.Application.UseCases.Menus;
 using MenuNewsApp.Infrastructure;
@@ -16,14 +18,20 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddAutoMapper(typeof(MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommand).Assembly);
 builder.Services.AddScoped<IMenuRepository, MenuRepository>();
 builder.Services.AddScoped<INewsRepository, NewsRepository>();
-
+builder.Services.AddValidatorsFromAssembly(typeof(MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommand).Assembly);
 
 // 2. Đăng ký MediatR
 builder.Services.AddMediatR(cfg =>
-    cfg.RegisterServicesFromAssembly(
-        typeof(MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommand).Assembly)); builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+{
+    cfg.RegisterServicesFromAssembly(typeof(MenuNewsApp.Application.UseCases.Menus.Commands.CreateMenuCommand).Assembly);
 
+    // Thêm dòng này: Khởi động Trạm kiểm soát FluentValidation
+    cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(MenuNewsApp.Application.Common.Behaviors.ValidationBehavior<,>));
+});
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
