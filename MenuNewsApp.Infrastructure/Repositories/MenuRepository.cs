@@ -5,7 +5,6 @@ using System.Text;
 using System.Threading.Tasks;
 using MenuNewsApp.Application.Common.Interfaces;
 using MenuNewsApp.Domain;
-using MenuNewsApp.Infrastructure.GeneratedDbFirst;
 using Microsoft.EntityFrameworkCore;
 
 namespace MenuNewsApp.Infrastructure.Repositories

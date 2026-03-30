@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MediatR;
+using MenuNewsApp.Application.Common.Exceptions;
 using MenuNewsApp.Application.Common.Interfaces;
 
 namespace MenuNewsApp.Application.UseCases.News.Commands.DeleteNewsCommand
@@ -25,7 +26,7 @@ namespace MenuNewsApp.Application.UseCases.News.Commands.DeleteNewsCommand
         public async Task<bool> Handle(DeleteNewCommand request, CancellationToken cancellationToken)
         {
             var menu = await _newsRepository.GetByIdAsync(request.Id, cancellationToken);
-            if (menu == null) return false;
+            if (menu == null) throw new NotFoundException(nameof(News), request.Id);
 
             _newsRepository.Delete(menu);
             await _newsRepository.SaveChangesAsync(cancellationToken);

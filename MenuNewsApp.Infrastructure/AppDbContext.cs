@@ -29,7 +29,7 @@ namespace MenuNewsApp.Infrastructure
                 // 1. Một bài News thì phải thuộc về một Menu (HasOne)
                 entity.HasOne(n => n.Menu)
                       // 2. Một Menu có thể có nhiều bài News (WithMany)
-                      .WithMany()
+                      .WithMany(m => m.News)
                       // 3. Khóa ngoại liên kết chính là cột MenuId (HasForeignKey)
                       .HasForeignKey(n => n.MenuId)
                       // 4. (Tùy chọn) Xóa Menu thì xóa luôn News con

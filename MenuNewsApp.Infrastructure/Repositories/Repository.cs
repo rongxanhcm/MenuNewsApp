@@ -1,10 +1,11 @@
-﻿using System;
+﻿using MenuNewsApp.Application.Common.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
-using MenuNewsApp.Application.Common.Interfaces;
-using Microsoft.EntityFrameworkCore;
 
 namespace MenuNewsApp.Infrastructure.Repositories
 {
@@ -28,6 +29,10 @@ namespace MenuNewsApp.Infrastructure.Repositories
         public async Task AddAsync(T entity, CancellationToken cancellationToken)
             => await _dbSet.AddAsync(entity, cancellationToken);
 
+        public async Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken)
+        {
+            return await _dbSet.AnyAsync(predicate, cancellationToken);
+        }
         public void Update(T entity)
             => _dbSet.Update(entity);
 

@@ -45,8 +45,8 @@ namespace MenuNewsApp.API.Controllers
             var command = new DeleteMenuCommand { Id = id };
             var result = await _mediator.Send(command);
 
-            if (!result) return NotFound("Không tìm thấy Menu để xóa");
-            return Ok("Xóa thành công!");
+            return Ok(result); 
+
         }
     }
 

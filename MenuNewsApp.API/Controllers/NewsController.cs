@@ -38,8 +38,7 @@ namespace MenuNewsApp.API.Controllers
             command.Id = id;
             var result = await _mediator.Send(command);
 
-            if (!result) return NotFound("Không tìm thấy News để sửa");
-            return Ok("Cập nhật thành công!");
+            return Ok(await _mediator.Send(command));
         }
 
         [HttpDelete("{id}")]
@@ -48,8 +47,8 @@ namespace MenuNewsApp.API.Controllers
             var command = new DeleteNewCommand { Id = id };
             var result = await _mediator.Send(command);
 
-            if (!result) return NotFound("Không tìm thấy News để xóa");
-            return Ok("Xóa thành công!");
+            return Ok(result); // ✅ đúng
+
         }
     }
 

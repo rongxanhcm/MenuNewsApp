@@ -21,15 +21,17 @@ namespace MenuNewsApp.Application.UseCases.News.Commands.CreateNewsCommands
     public class CreateNewsCommandHandler : IRequestHandler<CreateNewsCommand, int>
     {
         private readonly INewsRepository _NewsRepository;
+        private readonly AutoMapper.IMapper _mapper;
 
-        public CreateNewsCommandHandler(INewsRepository NewsRepository)
+        public CreateNewsCommandHandler(INewsRepository NewsRepository, AutoMapper.IMapper mapper)
         {
             _NewsRepository = NewsRepository;
+            _mapper = mapper;
         }
 
         public async Task<int> Handle(CreateNewsCommand request, CancellationToken cancellationToken)
         {
-            var News = new Domain.News { Title = request.Title, Content = request.Content, MenuId = request.MenuId };
+            var News = _mapper.Map<Domain.News>(request);
             await _NewsRepository.AddAsync(News, cancellationToken);
             await _NewsRepository.SaveChangesAsync(cancellationToken);
             return News.Id;

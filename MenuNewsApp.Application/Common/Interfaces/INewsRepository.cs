@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using MenuNewsApp.Application;
 using MenuNewsApp.Domain;
 
 namespace MenuNewsApp.Application.Common.Interfaces
