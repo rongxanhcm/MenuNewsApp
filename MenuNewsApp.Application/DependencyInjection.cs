@@ -19,10 +19,19 @@ namespace MenuNewsApp.Application
             // 2. Khai báo FluentValidation
             services.AddValidatorsFromAssembly(assembly);
 
-            // 3. Khai báo MediatR và nhét ValidationBehavior vào Pipeline
+            // 3. Khai báo MediatR và nhét Behavior vào Pipeline
             services.AddMediatR(cfg =>
             {
                 cfg.RegisterServicesFromAssembly(assembly);
+
+                // Thứ tự 
+                // 1. Ghi log đầu tiên
+                cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>));
+
+                // 2. Bắt đầu bấm giờ
+                cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(PerformanceBehavior<,>));
+
+                // 3. Kiểm tra dữ liệu (Validation)
                 cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
             });
 
