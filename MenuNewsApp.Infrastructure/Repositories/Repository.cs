@@ -1,4 +1,5 @@
 ﻿using MenuNewsApp.Application.Common.Interfaces;
+using MenuNewsApp.Domain;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -28,6 +29,13 @@ namespace MenuNewsApp.Infrastructure.Repositories
 
         public async Task AddAsync(T entity, CancellationToken cancellationToken)
             => await _dbSet.AddAsync(entity, cancellationToken);
+        // NewsRepository.cs (Infrastructure)
+        public async Task<List<News>> GetAllWithMenuAsync(CancellationToken cancellationToken)
+        {
+            return await _context.News
+                .Include(n => n.Menu)
+                .ToListAsync(cancellationToken);
+        }
 
         public async Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken)
         {

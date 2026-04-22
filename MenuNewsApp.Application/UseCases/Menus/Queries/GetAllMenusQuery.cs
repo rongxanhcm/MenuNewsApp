@@ -14,9 +14,13 @@ namespace MenuNewsApp.Application.UseCases.Menus.Queries
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
+
+
     }
 
     public class GetAllMenusQuery : IRequest<List<MenuDto>> { }
+
+
 
     public class GetAllMenusQueryHandler : IRequestHandler<GetAllMenusQuery, List<MenuDto>>
     {

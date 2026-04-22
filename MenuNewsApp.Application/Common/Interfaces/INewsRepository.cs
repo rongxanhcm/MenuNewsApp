@@ -8,6 +8,9 @@ using MenuNewsApp.Domain;
 
 namespace MenuNewsApp.Application.Common.Interfaces
 {
-    public interface INewsRepository : IRepository<News> { }
+    public interface INewsRepository : IRepository<News> {
+        Task<List<News>> GetAllWithMenuAsync(CancellationToken cancellationToken);
+
+    }
 
 }

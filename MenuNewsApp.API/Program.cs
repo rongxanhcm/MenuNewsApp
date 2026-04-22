@@ -8,7 +8,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// TẤT CẢ ĐÃ ĐƯỢC GIẤU VÀO ĐÂY:
+// All services in Application and Infrastructure layers are registered in these two extension methods.
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 

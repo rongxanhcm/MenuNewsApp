@@ -1,9 +1,10 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Mvc;
-using MenuNewsApp.Application.UseCases.News.Queries;
+using MenuNewsApp.Application.Common.Models;
 using MenuNewsApp.Application.UseCases.News.Commands.CreateNewsCommands;
 using MenuNewsApp.Application.UseCases.News.Commands.DeleteNewsCommand;
 using MenuNewsApp.Application.UseCases.News.Commands.UpdateNewsCommand;
+using MenuNewsApp.Application.UseCases.News.Queries;
+using Microsoft.AspNetCore.Mvc;
 namespace MenuNewsApp.API.Controllers
 {
     [ApiController]
@@ -25,11 +26,15 @@ namespace MenuNewsApp.API.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAllNewss()
+        public async Task<ActionResult<PaginatedList<NewsDto>>> GetAll(
+        [FromQuery] int pageNumber = 1,
+        [FromQuery] int pageSize = 10)
         {
-            var query = new GetAllNewsQuery();
-            var result = await _mediator.Send(query);
-            return Ok(result);
+            return Ok(await _mediator.Send(new GetAllNewsQuery
+            {
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            }));
         }
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateNews(int id, [FromBody] UpdateNewsCommand command)
